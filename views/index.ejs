@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mənim Sadə Blogum</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1><a href="/">Mənim Sadə Blogum</a></h1>
+    </header>
+    
+    <main>
+        <% posts.forEach(post => { %>
+            <article class="post-preview">
+                <h2><a href="/post/<%= post.id %>"><%= post.title %></a></h2>
+                <div class="meta"><%= post.date %></div>
+                <p><%= post.content.substring(0, 100) %>...</p>
+                <a href="/post/<%= post.id %>" class="read-more">Daha çox oxu &rarr;</a>
+            </article>
+        <% }); %>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Sadə Blog</p>
+    </footer>
+</body>
+</html>
